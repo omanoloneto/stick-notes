@@ -24,8 +24,10 @@ if [ -n "${ARCHS:-}" ]; then
 fi
 
 echo "==> Building ($CONFIG${ARCHS:+, archs: $ARCHS})…"
-swift build -c "$CONFIG" --product "$EXEC_NAME" "${ARCH_FLAGS[@]}"
-BIN="$(swift build -c "$CONFIG" --product "$EXEC_NAME" "${ARCH_FLAGS[@]}" --show-bin-path)/$EXEC_NAME"
+# Note the ${arr[@]+…} guard: expanding an empty array under `set -u` errors on
+# macOS's bash 3.2, so only expand when the array is non-empty.
+swift build -c "$CONFIG" --product "$EXEC_NAME" ${ARCH_FLAGS[@]+"${ARCH_FLAGS[@]}"}
+BIN="$(swift build -c "$CONFIG" --product "$EXEC_NAME" ${ARCH_FLAGS[@]+"${ARCH_FLAGS[@]}"} --show-bin-path)/$EXEC_NAME"
 
 echo "==> Assembling bundle…"
 rm -rf "$APP"
