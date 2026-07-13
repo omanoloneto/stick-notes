@@ -34,6 +34,15 @@ final class NoteTextView: NSTextView {
         toggleIntAttribute(.strikethroughStyle, onValue: NSUnderlineStyle.single.rawValue)
     }
 
+    // MARK: Paste
+
+    /// Always paste as plain text — drop the source's font/formatting and adopt
+    /// the note's current typing attributes (theme font + color). Covers ⌘V,
+    /// the Edit menu, and the right-click menu (all route to `paste:`).
+    override func paste(_ sender: Any?) {
+        pasteAsPlainText(sender)
+    }
+
     // MARK: Implementation
 
     private func fontAtSelectionStart() -> NSFont {

@@ -21,8 +21,9 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
         MainMenu.install()
 
         statusBar = StatusBarController(
+            onLeftClick: { [weak self] in self?.raiseAllNotes() },
             onNewNote: { [weak self] in self?.newNote() },
-            onShowAll: { [weak self] in self?.showAll() },
+            onShowAll: { [weak self] in self?.raiseAllNotes() },
             onHideAll: { [weak self] in self?.hideAll() },
             onToggleLogin: { LoginItem.toggle() },
             isLoginEnabled: { LoginItem.isEnabled },
@@ -99,9 +100,12 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
         controller.close()
     }
 
-    private func showAll() {
+    /// Bring every note to the front, above other apps' windows (menu-bar
+    /// left-click / "Show All Notes"). `orderFrontRegardless` also un-hides
+    /// notes that were previously hidden or buried.
+    private func raiseAllNotes() {
         NSApp.activate(ignoringOtherApps: true)
-        for c in controllers.values { c.window?.orderFront(nil) }
+        for c in controllers.values { c.window?.orderFrontRegardless() }
     }
 
     private func hideAll() {
