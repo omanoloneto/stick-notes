@@ -17,7 +17,8 @@ A clear description of what went wrong.
 What you expected to happen.
 
 **Environment**
-- macOS version:
+- OS version and architecture:
+- Desktop and session type (Linux):
 - App version / commit:
 - Theme & color in use (if relevant):
 

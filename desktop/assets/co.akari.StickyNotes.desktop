@@ -1,0 +1,20 @@
+[Desktop Entry]
+Type=Application
+Name=Sticky Notes
+GenericName=Desktop notes
+GenericName[pt_BR]=Notas adesivas
+Comment=Keep notes on your desktop
+Comment[pt_BR]=Mantenha lembretes na área de trabalho
+Exec=sticky-notes
+Icon=co.akari.StickyNotes
+Terminal=false
+Categories=Utility;TextEditor;
+Keywords=notes;sticky;reminders;
+Keywords[pt_BR]=notas;adesivos;lembretes;
+StartupWMClass=sticky-notes
+Actions=NewNote;
+
+[Desktop Action NewNote]
+Name=New note
+Name[pt_BR]=Nova nota
+Exec=sticky-notes --new

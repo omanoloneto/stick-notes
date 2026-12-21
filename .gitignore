@@ -73,3 +73,10 @@ fastlane/test_output
 *~
 .netrwhist
 *.tmp
+
+# Qt / CMake
+/build-*/
+/cmake-build-*/
+/CMakeUserPresets.json
+*.user
+*.deb

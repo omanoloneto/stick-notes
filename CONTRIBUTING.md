@@ -1,40 +1,28 @@
 # Contributing
 
-Thanks for your interest in Sticky Notes! This is a small, native macOS app.
+The main desktop target is in `desktop/`. Follow the [build instructions](README.md)
+for your system. Use a separate build directory and leave generated binaries out of Git.
 
-## Dev setup
+- `desktop/src/main.cpp` owns startup, the profile lock and local activation.
+- `Notebook` manages windows, the tray and save scheduling.
+- `NoteWindow` contains window controls, styles and rich-text editing.
+- `NoteStore` manages persistence, recovery and legacy Swift import.
 
-- macOS 14+ and the Swift 5.9+ toolchain (Xcode 15+; built on Xcode 26).
-- Open `Package.swift` in Xcode, or use the command line.
+Keep persisted theme and color IDs stable. Add regression tests for storage
+and window behavior in `desktop/tests/NotesTests.cpp`. Run the suite with
+`ctest --test-dir build-qt -C Release --output-on-failure`.
 
-```bash
-swift build       # build
-swift test        # run the test suite
-swift run StickyNotes   # run from the CLI
-scripts/bundle.sh release && open "build/Sticky Notes.app"   # run as a real .app
+On Debian 12, the integration tests run in temporary profiles on disposable displays.
+
+```sh
+sudo apt install xvfb xauth openbox xdotool weston fonts-dejavu-core qt6-wayland
+timeout 45 xvfb-run -a bash desktop/tests/x11.sh ./build-linux/sticky-notes
+timeout 45 bash desktop/tests/wayland.sh ./build-linux/sticky-notes
 ```
 
-## Before opening a PR
+The [macOS Swift implementation](docs/macos-swift.md) has its own tests.
+Run `swift test` on macOS when changing `Sources/`, `Tests/` or `Package.swift`.
 
-- `swift build` and `swift test` must pass (CI runs both).
-- Match the surrounding code style — the codebase is AppKit-first with SwiftUI
-  inside each note; keep that boundary clean.
-- Keep pure logic (e.g. `WindowFrameSanitizer`, `AppRelocator.shouldOfferMove`,
-  `ThemeStyle.style`) unit-tested.
-
-## Adding a theme
-
-Themes live in [`Sources/StickyNotes/ThemeStyle.swift`](Sources/StickyNotes/ThemeStyle.swift):
-
-1. Add a `case` to `NoteTheme` (keep the raw value stable — it's persisted).
-2. Add a `displayName`.
-3. Add a `case` to `ThemeStyle.style(for:color:)` describing the look
-   (background fill, font, corner radius, border, caption).
-
-`ThemeStyleTests` iterates every theme automatically, so a new theme is covered
-the moment you add it.
-
-## Reporting bugs / ideas
-
-Open an issue using the templates. Include your macOS version and steps to
-reproduce.
+For bugs, include the OS version, CPU architecture, build or commit, theme and
+steps to reproduce. On Linux, include your desktop and session type (X11 or Wayland).
+Use synthetic notes for screenshots and test fixtures.

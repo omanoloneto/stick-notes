@@ -1,11 +1,11 @@
-## What & why
+## What changed and why
 
-Briefly describe the change and the motivation.
+## Checks
 
-## Checklist
+- [ ] Built and tested the affected target on the systems listed below
+- [ ] Added coverage for changed behavior
+- [ ] Updated build instructions or user documentation if needed
 
-- [ ] `swift build` passes
-- [ ] `swift test` passes
-- [ ] Matches the existing code style (AppKit-first; SwiftUI inside notes)
-- [ ] New pure logic is unit-tested
-- [ ] README / docs updated if behavior changed
+## Systems tested
+
+Include Linux desktop and display protocol if applicable.
